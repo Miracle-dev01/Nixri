@@ -1,3 +1,7 @@
+xwayland-satellite {
+    path "/run/current-system/sw/bin/xwayland-satellite"
+}
+
 include "./cfg/autostart.kdl"
 include "./cfg/keybinds.kdl"
 include "./cfg/input.kdl"

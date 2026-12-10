@@ -2,7 +2,7 @@
   opener = {
     zen = [
       {
-        run = "zen \"$@\"";
+        run = "zen-beta \"$@\"";
         orphan = true;
         desc = "Zen Browser";
       }

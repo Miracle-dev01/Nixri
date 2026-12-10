@@ -1,84 +1,99 @@
-{ pkgs,inputs, ... }:
 
-  {
+
+{ pkgs, inputs, lib, ... }:
+
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  unstable = import inputs.nixpkgs-unstable {
+    inherit system;
+  };
+
+in
+{
   environment.systemPackages = with pkgs; [
-    obsidian # Best note taker
-    ludusavi # For game saves
-    godot # For game development
-    proton-vpn # VPN
-    github-desktop # Self explanatory
-    tree-sitter # Neovim dependency
-    localsend # Amazing File sharing took
-    flatpak # Application Store
-    pokego # Overlayed Pokemon
-    transmission_4-qt # Torrenting Application
-    mousepad # Basic Notepad
-    vscode # Code Editort
+    # Productivity & Development
+    obsidian
+    github-desktop
+    vscode
+    godot
+    tree-sitter
+    mousepad
 
-    exiftool # Metadata reader for images
+    # Gaming & Game Management
+    ludusavi
+    pokego
+    mgba
 
-    bluetuith # tui version of bluetoothctl
+    # Networking & File Sharing
+    proton-vpn
+    localsend
+    transmission_4-qt
 
-    #fetch # 3d fastfetch
-    thunar # optional file-manager
-    inkscape # image-editor
+    # File Management & Utilities
+    flatpak
+    thunar
+    bat
+    bluetuith
+    usbutils
+    gvfs
+    glib
 
-    hplipWithPlugin # hp printer support
-
-    cmatrix # Dont worry about it
-
-    alacritty
-
-    # DwarFS 0.15.6
-    # dwarfs
-
-    # Photo editor
+    # Graphics & Image Processing
+    inkscape
+    exiftool
     kdePackages.gwenview
     gdk-pixbuf
     libwebp
     kdePackages.kimageformats
     imagemagick
+    python3Packages.img2pdf
+    snapshot
 
-    bat
-    snapshot # Basic Cmera
-    # Peripheral mobile device compatibility tool
-    libimobiledevice
-    ifuse
-    usbutils
-    gvfs
-    android-file-transfer
-    glib
-
+    # Audio & Video
     yt-dlp
     ffmpeg
 
-    # Image modifier
-    python3Packages.img2pdf
-    
+    # Mobile Device Support
+    libimobiledevice
+    ifuse
+    android-file-transfer
+
+    # Printer Support
+    hplipWithPlugin
+
+    # Terminal
+    alacritty
+    cmatrix
+
+    # Additional Applications
     inputs.sda-qt6.packages.${system}.default
-    # Zen-Browser
-    # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    unstable.iloader
 
-    # lua-language-server
+    # DwarFS 0.15.6
+    # dwarfs
 
-    # All-in-one front-end for emulators
+    # Zen Browser
+    # inputs.zen-browser.packages.${system}.default
+
+    # RetroArch - All-in-one emulator frontend
     (retroarch.withCores (cores: with cores; [
-      citra # Nintendo - 3DS
-      dolphin # Nintendo - GameCube / Wii
-      # fbneo # Arcade
-      flycast # Sega - Dreamcast / Naomi
-      genesis-plus-gx # Sega - MD/SG/GG/MD/CD
+      citra
+      dolphin
+      # fbneo
+      flycast
+      genesis-plus-gx
       melondsds
-      melonds # Nintendo - DS
-      mgba # Nintendo - Game Boy Advance
-      mupen64plus # Nintendo - N64
-      pcsx2 # Sony - PlayStation 2
-      ppsspp # Sony - PlayStation Portable (PSP)
-      picodrive # Sega - MD/32X
-      prosystem # Atari - 7800 / 2600
-      sameboy # Nintendo - Game Boy / Color
-      snes9x # Nintendo - SNES / SFC
-      swanstation # Sony - PlayStation
+      melonds
+      mgba
+      mupen64plus
+      pcsx2
+      ppsspp
+      picodrive
+      prosystem
+      sameboy
+      snes9x
+      swanstation
     ]))
   ];
 }

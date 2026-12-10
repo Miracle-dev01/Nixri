@@ -44,6 +44,7 @@ in
     swaylock
     swayidle
     kitty
+    xwayland-satellite
     # fileManagerScript is intentionally omitted here to keep PATH clean!
   ];
 }
