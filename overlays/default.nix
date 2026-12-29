@@ -19,4 +19,5 @@ in
       config.allowUnfree = true;
     };
   };
+  khanelivim = inputs.khanelivim.overlays.input-packages;
 }

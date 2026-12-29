@@ -18,7 +18,10 @@ in
   home-manager.sharedModules = [
     (_: {
       programs.neovim.enable = true;
-      xdg.configFile."nvim".source = inputs.neovim;
+      xdg.configFile."nvim"={
+	source = inputs.neovim;
+	recursive=true;
+	};
       xdg.desktopEntries = {
         "nvim" = {
           name = "Neovim wrapper";

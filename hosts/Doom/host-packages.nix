@@ -1,6 +1,9 @@
-
-
-{ pkgs, inputs, lib, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -12,6 +15,8 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
+    libGL
+
     # Productivity & Development
     obsidian
     github-desktop
@@ -49,6 +54,7 @@ in
     imagemagick
     python3Packages.img2pdf
     snapshot
+    ueberzugpp
 
     # Audio & Video
     yt-dlp
@@ -77,23 +83,25 @@ in
     # inputs.zen-browser.packages.${system}.default
 
     # RetroArch - All-in-one emulator frontend
-    (retroarch.withCores (cores: with cores; [
-      citra
-      dolphin
-      # fbneo
-      flycast
-      genesis-plus-gx
-      melondsds
-      melonds
-      mgba
-      mupen64plus
-      pcsx2
-      ppsspp
-      picodrive
-      prosystem
-      sameboy
-      snes9x
-      swanstation
-    ]))
+    (retroarch.withCores (
+      cores: with cores; [
+        citra
+        dolphin
+        # fbneo
+        flycast
+        genesis-plus-gx
+        melondsds
+        melonds
+        mgba
+        mupen64plus
+        pcsx2
+        ppsspp
+        picodrive
+        prosystem
+        sameboy
+        snes9x
+        swanstation
+      ]
+    ))
   ];
 }

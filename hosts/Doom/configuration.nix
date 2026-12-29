@@ -1,4 +1,4 @@
-{ lib, inputs,... }:
+{ lib, inputs, ... }:
 let
   vars = import ./variables.nix;
 in
@@ -9,6 +9,8 @@ in
     ./host-font-packages.nix
     ./homepackages.nix
     # Core Modules (Don't change unless you know what you're doing)
+    #
+
     ../../modules/scripts
     ../../modules/core/boot.nix
     ../../modules/core/bash.nix
@@ -28,6 +30,7 @@ in
     ../../modules/core/users.nix
     ../../modules/core/flatpak.nix
     ../../modules/core/tetrotime.nix
+    ../../modules/core/empty-trash.nix
     # ../../modules/core/virtualisation.nix
     # ../../modules/core/dlna.nix
     ../../modules/programs/bongocat
@@ -55,7 +58,7 @@ in
 
     ../../modules/themes/catppuccin
   ]
-    ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
+  ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
   programs.nix-ld.enable = true;
 
 }

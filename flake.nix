@@ -2,13 +2,14 @@
   description = "A simple flake for an atomic system";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=latest";
     hyprland.url = "github:hyprwm/Hyprland";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -23,12 +24,9 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixvim = {
-      url = "path:./modules/programs/editor/nixvim-config";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+
     neovim = {
-      url = "github:Sly-Harvey/nvim";
+      url = "github:Miracle-dev01/neovim";
       flake = false;
     };
     plasma-manager = {
@@ -44,6 +42,11 @@
     betterfox = {
       url = "github:yokoffing/Betterfox";
       flake = false;
+    };
+
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     wayland-bongocat = {
@@ -63,6 +66,10 @@
     };
     sda-qt6 = {
       url = "github:Tenshou170/selectdefaultapplication-Qt6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    khanelivim = {
+      url = "github:khaneliman/khanelivim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -104,9 +111,9 @@
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
       nixosConfigurations = {
         Default = mkHost "Default";
-        Rumor = mkHost "Rumor";
+
         Doom = mkHost "Doom";
-        Singularity = mkHost "Singularity";
+
       };
     };
 }

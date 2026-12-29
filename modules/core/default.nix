@@ -18,6 +18,7 @@
     ./system.nix
     ./users.nix
     ./tetrotime.nix
+    ./fix.nix
     # ./syncthing.nix
     # ./jellyfin.nix
     # ./dlna.nix

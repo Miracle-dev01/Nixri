@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   networking.firewall = {
     allowedTCPPorts = [
@@ -91,7 +91,7 @@
       openFirewall = true;
       settings = {
         http = {
-          address = "127.0.0.1:3005";
+          address = lib.mkForce "127.0.0.1:3005";
         };
         querylog = {
           enabled = true;

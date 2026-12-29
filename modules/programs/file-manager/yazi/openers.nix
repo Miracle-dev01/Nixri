@@ -2,7 +2,7 @@
   opener = {
     zen = [
       {
-        run = "zen-beta \"$@\"";
+        run = "zen-beta %s";
         orphan = true;
         desc = "Zen Browser";
       }
@@ -10,32 +10,37 @@
 
     sioyek = [
       {
-        run = "sioyek \"$@\"";
+        run = "sioyek %s";
         orphan = true;
         desc = "Sioyek PDF Reader";
       }
     ];
-    
+
     chromium = [
-       {
-        run = "chromium \"$@\"";
+      {
+        run = "chromium %s";
         orphan = true;
         desc = "Chromium Browser";
-           }
-        ];
-  };
+      }
+    ];
 
-  open = {
-    prepend_rules = [
+    reveal = [
       {
-        mime = "application/pdf";
-        use = [
-            "zen"
-          "sioyek"
-          "chromium"
-          "reveal"
-        ];
+        run = ''thunar "$(dirname "$1")"'';
+        desc = "Reveal";
+        for = "linux";
       }
     ];
   };
+
+  open.prepend_rules = [
+    {
+      mime = "application/pdf";
+      use = [
+        "zen"
+        "sioyek"
+        "chromium"
+      ];
+    }
+  ];
 }

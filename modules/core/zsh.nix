@@ -44,6 +44,11 @@
                 nix eval --raw "nixpkgs#$1"
           }
 
+          tmn() {
+            tmux new-session -A -s "$1" -c "$PWD"
+          }
+         
+
 
             # Lazy load heavy components with zsh-defer for faster startup
             zsh-defer -c 'autoload -Uz compinit && compinit -C'
@@ -182,6 +187,8 @@
             # find-store-path = ''function { nix-shell -p $1 --command "nix eval -f \"<nixpkgs>\" --raw $1" }'';
             update-input = "nix flake update $@";
             sysup = "nix flake update --flake ~/NixOS && rebuild";
+
+           
 
             # Directory Shortcuts.
             dots = "cd ~/NixOS/";
