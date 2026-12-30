@@ -58,7 +58,7 @@ let
     "patterns"
     "precognition"
     "refactoring"
-    "rustowl"
+    #"rustowl"
     "showkeys"
     "sleuth"
     "smartcolumn"
