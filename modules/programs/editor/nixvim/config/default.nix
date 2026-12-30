@@ -10,5 +10,6 @@
     ./languages/python.nix
     ./languages/rust.nix
     ./languages/web.nix
+    ./plugins/live-preview.nix
   ];
 }

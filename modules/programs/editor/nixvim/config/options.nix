@@ -49,5 +49,6 @@
     eslint_d
     stylua
     wl-clipboard
+    nixfmt
   ];
 }

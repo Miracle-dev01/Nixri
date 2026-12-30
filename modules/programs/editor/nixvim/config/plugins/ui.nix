@@ -23,7 +23,7 @@
     };
 
     ts-autotag = {
-      enable=true;
+      enable = true;
       settings.opts = {
         enable_close = true;
         enable_close_on_slash = true;
@@ -40,5 +40,6 @@
     nvim-autopairs.enable = true;
     comment.enable = true;
     trouble.enable = true;
+    tmux-navigator.enable = true;
   };
 }
