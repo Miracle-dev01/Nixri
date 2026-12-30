@@ -6,6 +6,7 @@
 
   plugins = {
     web-devicons.enable = true;
+
     nvim-tree = {
       enable = true;
       settings = {
@@ -20,13 +21,23 @@
         actions.open_file.quit_on_open = false;
       };
     };
+
+    ts-autotag = {
+      enable=true;
+      settings.opts = {
+        enable_close = true;
+        enable_close_on_slash = true;
+        enable_rename = true;
+      };
+    };
+
     bufferline.enable = true;
     lualine.enable = true;
     telescope.enable = true;
     which-key.enable = true;
     treesitter.enable = true;
     indent-blankline.enable = true;
-    autopairs.enable = true;
+    nvim-autopairs.enable = true;
     comment.enable = true;
     trouble.enable = true;
   };

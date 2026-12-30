@@ -42,7 +42,7 @@
     ruff
     rust-analyzer
     rustfmt
-    nodePackages.typescript-language-server
+    typescript-language-server
     vscode-langservers-extracted
     prettier
     prettierd

@@ -1,14 +1,22 @@
 {
   imports = [
-    ./options.nix
-    ./keymaps.nix
-    ./plugins/ui.nix
-    ./plugins/completion.nix
-    ./plugins/lsp.nix
-    ./plugins/formatting.nix
-    ./plugins/git.nix
-    ./languages/python.nix
-    ./languages/rust.nix
-    ./languages/web.nix
+    ./options/ai.nix
+    ./options/completion.nix
+    ./options/dashboard.nix
+    ./options/debugging.nix
+    ./options/documentation.nix
+    ./options/editor.nix
+    ./options/git.nix
+    ./options/integrations.nix
+    ./options/jj.nix
+    ./options/loading.nix
+    ./options/lsp.nix
+    ./options/performance.nix
+    ./options/picker.nix
+    ./options/profiles.nix
+    ./options/tasks.nix
+    ./options/text.nix
+    ./options/ui.nix
+    ./options/utilities.nix
   ];
 }
